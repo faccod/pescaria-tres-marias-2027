@@ -35,7 +35,7 @@ export default function HomePage() {
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
           <Card titulo="Total Contratado" valor={formatBRL(resumo.total_contratado)} sub="Guia + Chalé + Casco" cor="border-slate-300" />
           <Card titulo="Pago Antecipado" valor={formatBRL(resumo.total_pago_antecipado)} sub={`Por Matheus (50% geral)`} cor="border-sky-400" />
-          <Card titulo="Falta Receber" valor={formatBRL(resumo.falta_receber)} sub={`De ${amigos.filter((p) => p.status !== "quitado").length} amigo(s)`} cor="border-amber-400" />
+          <Card titulo="Falta Receber" valor={formatBRL(resumo.falta_receber)} sub={`De ${amigos.filter((p) => p.sinal_repassado < p.sinal_esperado).length} amigo(s)`} cor="border-amber-400" />
         </div>
         <p className="mt-4 rounded-lg bg-slate-100 p-3 text-sm text-slate-700 sm:p-4">
           <strong>Matheus adiantou</strong> {formatBRL(resumo.total_pago_antecipado)} em sinais.{" "}
